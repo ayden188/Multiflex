@@ -1,0 +1,337 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #0f1014;       /* Fond profond (presque noir) */
+    --bg-card: #1a1c23;       /* Fond des cartes et sections */
+    --accent-red: #e50914;    /* Le rouge "Netflix" pour les boutons/hover */
+    --accent-red-hover: #b20710;
+    --text-main: #ffffff;     /* Titres et textes importants */
+    --text-muted: #9ca3af;    /* Description et dates (gris) */
+    --radius-lg: 12px;        /* Arrondi des affiches */
+    --radius-sm: 10px;         /* Arrondi des badges/boutons */
+    --container-width: 1200px;
+    --transition: all 0.3s ease;
+}
+body{
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+}
+body {
+    font-family: 'Inter', sans-serif;
+}
+h1, h2, h3, .logo {
+    font-family: 'Poppins', sans-serif;
+}
+nav a, h1 {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+.header-container{
+    display: flex;
+    justify-content: space-between;
+    padding: 40px 50px;
+}
+.header-parent{
+background:
+linear-gradient(rgba(15, 16, 20, 0.7), rgba(15, 16, 20, 0.7)), 
+url('HD-wallpaper-spider-man-no-way-home-2022-movie-poster.jpg');
+ background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    min-height: 600px;
+}
+.links ul{
+    display: flex;
+    gap: 65px;
+    list-style: none;
+}
+.links ul li a{
+    text-decoration: none;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+.links ul li a:hover{
+    color: var(--text-main);
+    border-bottom: 2px solid var(--accent-red-hover);
+}
+.dropDown{
+    position: relative;
+    display: inline-block;
+}
+.drop-content{
+    display: block;          
+    position: absolute;
+    top: 100%;               
+    left: 0;
+    min-width: 180px;
+    background-color: var(--bg-card);
+    border: none; 
+    border-radius: var(--radius-sm);
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.279);
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px); 
+    padding: 6px 10px;
+}
+.drop-content a {
+    color: var(--text-muted);
+    padding: 12px 16px;
+        border-radius: var(--radius-sm);
+
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    transition: 0.2s;
+}
+.drop-content a:hover {
+    background-color: rgba(229, 9, 20, 0.1); 
+    color: var(--text-main);
+}
+
+.dropDown:hover .drop-content{
+visibility: visible;
+opacity: 1;
+transform: translateY(0);
+}
+.drop-content img {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+}
+
+.hero{
+display: grid;
+grid-template-columns: 300px 1fr 100px ;
+gap: 60px;
+align-items: end;
+height: 300px;
+padding: 50px;
+}
+.hero-img {
+    position: relative;
+        transition: var(--transition)
+}
+#play{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition)
+}
+.hero-img:hover #play{
+opacity: 1;
+visibility: visible;
+ transform: translate(-50%,-50%) scale(1.1);
+  
+}
+ .hero-img:hover img{
+     filter: brightness(0.6)
+   }
+
+.hero-img img{
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+.hero-side-content span, p{
+    color: var(--text-muted);
+
+}
+.hero-side-content #title{
+    margin: 10px 0px;
+    font-size: 3.5rem;
+}
+.hero-side-content p{
+    margin-top:10px ;
+}
+.buttons{
+    display: flex;
+    margin-top: 35px;
+    gap: 35px;
+}
+.buttons button{
+        display: flex;
+        gap: 5px;
+    align-items: center;
+    padding: 10px 20px;
+    font-weight: 600;
+    border: none;
+    border-radius: 25px;
+    color: var(--text-main);
+    background-color: var(--accent-red);
+    cursor: pointer;
+    transition: var(--transition);
+}
+#descript{
+    line-height: 1.5;
+}
+.buttons button:last-child{
+    background-color: transparent;
+    border: 1px solid var(--accent-red-hover);
+}
+.buttons button:hover{
+    background-color: var(--accent-red-hover);
+}
+.info-details{
+    margin-top: 20px;
+}
+.info-details .span{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+.info-details {
+    display: flex;
+    align-items: center;
+    gap: 20px;          /* Espace entre chaque info */
+    margin: 15px 0;     /* Espace au dessus et en dessous */
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;          
+}
+
+.info-item i {
+    font-size: 0.85rem;
+}
+
+.badge {
+    background: transparent;
+    border: 1px solid var(--text-muted);
+    padding: 1px 6px;
+    border-radius: var(--radius-sm);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#note {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+
+
+
+
+
+
+.filter-bar {
+    background-color: #121317;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.filter-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 20px;
+
+}
+
+.filter-left {
+    display: flex;
+    gap: 15px;
+}
+
+.select-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.select-wrapper select {
+    background: transparent;
+    color: #a0a0a0;
+    border: 1px solid #333;
+    padding: 8px 30px 8px 15px;
+    border-radius: 5px;
+    appearance: none; 
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.select-wrapper select:hover {
+    border-color: #e50914;
+    color: #fff;
+}
+
+.select-wrapper i {
+    position: absolute;
+    right: 10px;
+    font-size: 0.7rem;
+    color: #666;
+    pointer-events: none;
+}
+
+.filter-center {
+    display: flex;
+    gap: 10px;
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    color: #777;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 5px 10px;
+    transition: 0.3s;
+    border-bottom: 2px transparent;
+}
+.tab-btn.active, .tab-btn:hover {
+    color: #fff;
+}
+
+.tab-btn.active {
+    border-bottom: 2px solid #e50914;
+}
+.date-filter option{
+    color: #0f1014;
+    font-weight: bold;
+}
+.search-box {
+    display: flex;
+    background: #1a1b20;
+     padding: 5px 15px;
+
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 5px;
+    outline: none;
+    width: 280px;
+}
+
+.search-box button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+}
